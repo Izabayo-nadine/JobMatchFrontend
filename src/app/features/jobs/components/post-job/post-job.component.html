@@ -1,0 +1,138 @@
+<div class="post-job-container">
+  <div class="form-wrapper">
+    <div class="page-header">
+      <div class="header-badge">Employer & Admin Dashboard</div>
+      <h1>Post a New Job</h1>
+      <p>Publish your open position to reach thousands of qualified tech candidates on JobMatch.</p>
+    </div>
+
+    <div class="alert success-alert" *ngIf="successMessage">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+      </svg>
+      {{ successMessage }}
+    </div>
+
+    <div class="alert error-alert" *ngIf="errorMessage">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+      </svg>
+      {{ errorMessage }}
+    </div>
+
+    <form [formGroup]="postJobForm" (ngSubmit)="onSubmit()">
+      <!-- Section 1: Basic Job Information -->
+      <div class="form-card">
+        <h3>1. Job Details</h3>
+
+        <div class="form-group">
+          <label for="title">Job Title *</label>
+          <input type="text" id="title" formControlName="title" placeholder="e.g. Senior Full Stack Engineer (Angular & Node.js)">
+          <div class="error-text" *ngIf="postJobForm.get('title')?.touched && postJobForm.get('title')?.errors?.['required']">
+            Job title is required
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="category">Category *</label>
+            <select id="category" formControlName="category">
+              <option *ngFor="let cat of categories" [value]="cat">{{ cat }}</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="type">Job Type *</label>
+            <select id="type" formControlName="type">
+              <option *ngFor="let jt of jobTypes" [value]="jt.value">{{ jt.label }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="location">Location *</label>
+            <input type="text" id="location" formControlName="location" placeholder="e.g. San Francisco, CA (Remote)">
+            <div class="error-text" *ngIf="postJobForm.get('location')?.touched && postJobForm.get('location')?.errors?.['required']">
+              Location is required
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="experience">Experience Level *</label>
+            <select id="experience" formControlName="experience">
+              <option *ngFor="let exp of experienceLevels" [value]="exp">{{ exp }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="salary">Salary Range *</label>
+          <input type="text" id="salary" formControlName="salary" placeholder="e.g. $120,000 - $150,000 / year">
+        </div>
+      </div>
+
+      <!-- Section 2: Company Information -->
+      <div class="form-card">
+        <h3>2. Company Information</h3>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="companyName">Company Name *</label>
+            <input type="text" id="companyName" formControlName="companyName" placeholder="e.g. TechCorp Solutions">
+          </div>
+
+          <div class="form-group">
+            <label for="companySize">Company Size</label>
+            <select id="companySize" formControlName="companySize">
+              <option *ngFor="let size of companySizes" [value]="size">{{ size }}</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="companyLogo">Company Logo Image URL</label>
+            <input type="text" id="companyLogo" formControlName="companyLogo" placeholder="https://example.com/logo.png">
+          </div>
+
+          <div class="form-group">
+            <label for="companyWebsite">Company Website</label>
+            <input type="text" id="companyWebsite" formControlName="companyWebsite" placeholder="https://techcorp.com">
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Job Overview, Requirements & Responsibilities -->
+      <div class="form-card">
+        <h3>3. Description & Qualifications</h3>
+
+        <div class="form-group">
+          <label for="description">Job Description *</label>
+          <textarea id="description" rows="5" formControlName="description" placeholder="Provide a thorough overview of the role, team, and company culture..."></textarea>
+          <div class="error-text" *ngIf="postJobForm.get('description')?.touched && postJobForm.get('description')?.errors?.['required']">
+            Job description is required
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="requirements">Key Requirements (Enter each on a new line) *</label>
+          <textarea id="requirements" rows="4" formControlName="requirements" placeholder="5+ years of experience with TypeScript&#10;Proficiency in Angular and RxJS&#10;Strong understanding of RESTful API design"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label for="responsibilities">Responsibilities (Enter each on a new line) *</label>
+          <textarea id="responsibilities" rows="4" formControlName="responsibilities" placeholder="Lead frontend architecture and code reviews&#10;Collaborate with UI/UX designers and product team&#10;Maintain code quality and automated testing"></textarea>
+        </div>
+      </div>
+
+      <!-- Submit Button -->
+      <div class="form-actions">
+        <button type="submit" class="submit-btn" [disabled]="postJobForm.invalid || isLoading">
+          <span *ngIf="!isLoading">Publish Job Posting &rarr;</span>
+          <span *ngIf="isLoading" class="spinner"></span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

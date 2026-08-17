@@ -1,0 +1,106 @@
+<div class="dashboard-container">
+  <!-- Header Section -->
+  <header class="dashboard-header">
+    <div class="user-welcome">
+      <h1>Welcome back, {{ userName }}!</h1>
+      <p>Here's what's happening with your job applications and opportunities.</p>
+    </div>
+    <div class="quick-stats">
+      <div class="stat-card">
+        <span class="stat-value">{{ totalApplicationsCount }}</span>
+        <span class="stat-label">Total Applications</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ shortlistedCount }}</span>
+        <span class="stat-label">Reviewed / Accepted</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-value">{{ savedJobsCount }}</span>
+        <span class="stat-label">Saved Jobs</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <div class="dashboard-content">
+    <!-- Recent Applications -->
+    <section class="applications-section">
+      <div class="section-header">
+        <h2>Recent Applications</h2>
+        <a routerLink="/candidate/applications" class="view-all">View All</a>
+      </div>
+      <div *ngIf="recentApplications.length === 0" style="padding: 2rem; background: white; border-radius: 8px; color: #64748b; text-align: center;">
+        You haven't submitted any applications yet. Explore <a routerLink="/find-job" style="color: #2563eb; font-weight: 600;">Find Jobs</a> to apply today!
+      </div>
+      <div class="applications-list" *ngIf="recentApplications.length > 0">
+        <div *ngFor="let application of recentApplications" class="application-card">
+          <div class="company-logo">
+            <img [src]="application.job?.companyLogo || 'https://picsum.photos/100/100'" [alt]="(application.job?.companyName || 'Company') + ' logo'"
+                (error)="handleImageError($event)">
+          </div>
+          <div class="application-info">
+            <h3>{{ application.job?.title || 'Job Application' }}</h3>
+            <p class="company-name">{{ application.job?.companyName || 'Company' }}</p>
+            <p class="application-date">Applied on {{ application.createdAt | date:'mediumDate' }}</p>
+          </div>
+          <div class="application-status" [class]="application.status?.toLowerCase()">
+            {{ application.status | titlecase }}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Saved Jobs -->
+    <section class="saved-jobs-section">
+      <div class="section-header">
+        <h2>Saved Jobs</h2>
+        <a routerLink="/find-job" class="view-all">Find More Jobs</a>
+      </div>
+      <div *ngIf="savedJobs.length === 0" style="padding: 2rem; background: white; border-radius: 8px; color: #64748b; text-align: center;">
+        No saved jobs yet. Click bookmark on any job card in <a routerLink="/find-job" style="color: #2563eb; font-weight: 600;">Find Jobs</a>!
+      </div>
+      <div class="saved-jobs-list" *ngIf="savedJobs.length > 0">
+        <div *ngFor="let job of savedJobs" class="job-card">
+          <div class="company-logo">
+            <img [src]="job.companyLogo || 'https://picsum.photos/100/100'" [alt]="job.companyName + ' logo'"
+                (error)="handleImageError($event)">
+          </div>
+          <div class="job-info">
+            <h3>{{ job.title }}</h3>
+            <p class="company-name">{{ job.companyName }}</p>
+            <p class="job-location">📍 {{ job.location }} &bull; 💼 {{ job.type }}</p>
+            <div class="job-details">
+              <span class="salary">💰 {{ job.salary }}</span>
+            </div>
+          </div>
+          <div class="job-actions">
+            <a [routerLink]="['/find-job', job.id]" class="apply-btn" style="text-decoration: none; text-align: center;">View Job</a>
+            <button class="remove-btn" (click)="removeSavedJob(job.id)" title="Remove Bookmark">
+              <i class="material-icons">bookmark_remove</i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Profile Completion -->
+    <section class="profile-section">
+      <div class="section-header">
+        <h2>Profile Completion</h2>
+      </div>
+      <div class="profile-completion">
+        <div class="completion-progress">
+          <div class="progress-bar" [style.width.%]="profileCompletion">
+            {{ profileCompletion }}%
+          </div>
+        </div>
+        <div class="completion-tasks">
+          <div *ngFor="let task of completionTasks" class="task-item">
+            <i class="material-icons">{{ task.completed ? 'check_circle' : 'radio_button_unchecked' }}</i>
+            <span>{{ task.name }}</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>

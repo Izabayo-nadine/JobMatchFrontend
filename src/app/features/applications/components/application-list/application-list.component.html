@@ -1,0 +1,38 @@
+<div class="applications-container">
+  <div class="applications-header">
+    <h2>My Applications</h2>
+    <div class="filter-buttons">
+      <button [class.active]="filterStatus === 'all'" (click)="filterApplications('all')">All</button>
+      <button [class.active]="filterStatus === 'pending'" (click)="filterApplications('pending')">Pending</button>
+      <button [class.active]="filterStatus === 'reviewing'" (click)="filterApplications('reviewing')">Reviewing</button>
+      <button [class.active]="filterStatus === 'shortlisted'" (click)="filterApplications('shortlisted')">Shortlisted</button>
+      <button [class.active]="filterStatus === 'rejected'" (click)="filterApplications('rejected')">Rejected</button>
+    </div>
+  </div>
+
+  <div class="loading-state" *ngIf="isLoading" style="padding: 2rem; text-align: center; color: #64748b;">
+    Loading your applications...
+  </div>
+
+  <div class="empty-state" *ngIf="!isLoading && getFilteredApplications().length === 0" style="padding: 3rem; text-align: center; color: #64748b; background: white; border-radius: 8px; border: 1px solid #e2e8f0;">
+    <p>No job applications found.</p>
+    <a routerLink="/find-job" style="color: #2563eb; font-weight: 600; text-decoration: none;">Explore Available Jobs &rarr;</a>
+  </div>
+
+  <div class="applications-list" *ngIf="!isLoading && getFilteredApplications().length > 0">
+    <div class="application-card" *ngFor="let application of getFilteredApplications()">
+      <div class="company-logo">
+        <img [src]="application.job?.companyLogo || 'https://picsum.photos/100/100'"
+             [alt]="(application.job?.companyName || 'Company') + ' logo'">
+      </div>
+      <div class="application-info">
+        <h3>{{ application.job?.title || 'Job Title' }}</h3>
+        <p class="company-name">{{ application.job?.companyName || 'Company Name' }}</p>
+        <p class="application-date">Applied on {{ application.createdAt | date:'mediumDate' }}</p>
+      </div>
+      <div class="application-status" [ngClass]="application.status.toLowerCase()">
+        {{ application.status | titlecase }}
+      </div>
+    </div>
+  </div>
+</div>
